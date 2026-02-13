@@ -16,7 +16,7 @@ export class MyCard extends LitElement {
     this.title = "My card";
     this.image = `https://cdn2.steamgriddb.com/icon/403ea2e851b9ab04a996beab4a480a30.png`;
     this.description =
-      "This is a Magic Circle which serves as an icon from the game Bayonetta.";
+      "This is a Magic Circle which serves as an icon from the game Bayonetta.This is a Magic Circle which serves as an icon from the game Bayonetta.This is a Magic Circle which serves as an icon from the game Bayonetta.This is a Magic Circle which serves as an icon from the game Bayonetta.This is a Magic Circle which serves as an icon from the game Bayonetta.This is a Magic Circle which serves as an icon from the game Bayonetta.This is a Magic Circle which serves as an icon from the game Bayonetta.";
     this.backgroundColor ??=
       "linear-gradient(#4c7dff, 80%, #3b63c9, 95%, #2e4fa3)";
     this.upperCornerImage =
@@ -27,17 +27,22 @@ export class MyCard extends LitElement {
     this.buttonLink = "psu.edu";
     this.buttonText = "Details";
     this.fontColor = "#ffffff";
-    
+    this.fancy = false;
   }
 
   static get styles() {
     return css`
       :host {
-        display: block;
+        display: inline-block;
         font-size: 16px;
         --font-color: #ffffff;
+         vertical-align: top;
       }
-
+      :host([fancy]) {
+        background-color: pink;
+        border: 2px solid fuchsia;
+        box-shadow: 10px 5px 5px red;
+      }
       * {
         -webkit-font-smoothing: antialiased;
         box-sizing: border-box;
@@ -54,6 +59,7 @@ export class MyCard extends LitElement {
       .card {
         width: 300px;
         height: 450px;
+        margin: 25px;
       }
 
       .rectangle {
@@ -168,8 +174,7 @@ export class MyCard extends LitElement {
         animation-name: button_anim;
         font-weight: 400;
         color: var(--font-color);
-        font-size: 2.5em;
-            
+         font-size: clamp(12px, 3.3vw, 32px);
         white-space: normal;
         letter-spacing: 0;
         line-height: normal;
@@ -184,18 +189,36 @@ export class MyCard extends LitElement {
         width: 75%;
         height: 40%;
         border-radius: 17.5px;
+        overflow-y: auto;
+
+        scrollbar-width: thin;
       }
+      .subrec::-webkit-scrollbar-thumb {
+  background-color: transparent;
+}
+      .subrec::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .subrec:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(255,255,255,0.3);
+}
+   
+
       .imag {
         pointer-events: none;
         position: relative;
         background-image: url("https://cdn2.steamgriddb.com/icon/403ea2e851b9ab04a996beab4a480a30.png");
-        background-size: cover;
+       
         top: -157.5%;
         left: 27.5%;
         border-radius: 65.5px;
         border: 2px solid rgba(0, 0, 0, 0.5);
         width: 45%;
         height: 35%;
+        background-size: contain;
+background-repeat: no-repeat;
+background-position: center;
+
       }
       .lowerCornerImage {
         position: relative;
@@ -226,16 +249,22 @@ export class MyCard extends LitElement {
       }
     `;
   }
+  // put this anywhere on the MyCard class; just above render() is probably good
+  openChanged(e) {
+    console.log(e);
+    if (e.target.getAttribute("open") !== null) {
+      this.fancy = true;
+    } else {
+      this.fancy = false;
+    }
+  }
 
   render() {
     return html`
-      <div class="container" id="cardlist" style="--font-color: ${this.fontColor};">
-        <div class="card">
-         <div
-  class="rectangle"
-  style="background: ${this.backgroundColor}"
->
-                        <div
+      
+        <div class="card"  style="--font-color: ${this.fontColor};">
+          <div class="rectangle" style="background: ${this.backgroundColor}">
+            <div
               class="upperCornerImage"
               style="background-image: url(${this.upperCornerImage})"
             ></div>
@@ -245,15 +274,29 @@ export class MyCard extends LitElement {
               style="background-image: url(${this.lowerCornerImage})"
             ></div>
 
-
             <div
               class="imag"
               style="background-image: url(${this.image})"
             ></div>
 
-            <div class="title textbox2" style="background: ${this.frontgroundColor}">${this.title}</div>
+            <div
+              class="title textbox2"
+              style="background: ${this.frontgroundColor}"
+            >
+              <slot>${this.title}</slot>
+            </div>
 
-            <div class="para textbox subrec" style="background: ${this.frontgroundColor}">${this.description}</div>
+            <div
+              class="para textbox subrec"
+              style="background: ${this.frontgroundColor}"
+            >
+              <details ?open="${this.fancy}" @toggle="${this.openChanged}">
+                <summary>Description</summary>
+                <div>
+                  <slot>${this.description}</slot>
+                </div>
+              </details>
+            </div>
 
             <button
               class="buttonbg"
@@ -264,12 +307,13 @@ export class MyCard extends LitElement {
             </button>
           </div>
         </div>
-      </div>
+
     `;
   }
 
   static get properties() {
     return {
+      fancy: { type: Boolean, reflect: true },
       image: { type: String }, // "url('psu.edu')"
       title: { type: String },
       description: { type: String },
@@ -278,7 +322,7 @@ export class MyCard extends LitElement {
       lowerCornerImage: { type: String }, // "url(img.png)"
       upperCornerImage: { type: String }, // "url(img.png)"
       frontgroundColor: { type: String }, // "#02983f"
-      fontColor: {type: String},
+      fontColor: { type: String },
 
       buttonLink: { type: String },
     };
