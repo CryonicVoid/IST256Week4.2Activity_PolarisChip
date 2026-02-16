@@ -1,49 +1,60 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="Description" content="Boilerplate for polaris chip" />
+    <base href="/" />
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="Description" content="Boilerplate for polaris chip">
-  <base href="/">
+    <style>
+      @import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+      @import url("https://fonts.googleapis.com/css2?family=Gaegu&display=swap");
+      
+      :root,
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: sans-serif;
+        background-color: #ededed;
+      }
+      polaris-chip {
+        margin: 16px;
+      }
+    </style>
+    <title>polaris-chip / my-card</title>
+  </head>
 
-  <style>
-    @import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
-@import url("https://fonts.googleapis.com/css2?family=Gaegu&display=swap");
-    :root,
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: sans-serif;
-      background-color: #ededed;
-    }
-    polaris-chip {
-      margin: 16px;
-    }
-  </style>
-  <title>polaris-chip / my-card</title>
-</head>
+  <body>
+    <h1>polaris-chip</h1>
+    <!-- this is going to do whatever the tag's defaults are -->
+    <polaris-chip title="News of Record" link="https://psu.edu/"></polaris-chip>
+    <polaris-chip title="Faculty and Staff"></polaris-chip>
+    <polaris-chip title="Sports are the only thing that matter"></polaris-chip>
+    <polaris-chip title="Grants and donations"></polaris-chip>
 
-<body>
-  <h1>polaris-chip</h1>
-  <!-- this is going to do whatever the tag's defaults are -->
-  <polaris-chip title="News of Record" link="https://psu.edu/"></polaris-chip>
-  <polaris-chip title="Faculty and Staff"></polaris-chip>
-  <polaris-chip title="Sports are the only thing that matter"></polaris-chip>
-  <polaris-chip title="Grants and donations"></polaris-chip>
+    <h1>my-card</h1>
+    <my-card></my-card>
 
-  <h1>my-card</h1>
-  <my-card></my-card>
- 
-  <my-card title="title_change"></my-card>
-  <my-card description="para_change"></my-card>
-  <my-card backgroundColor="linear-gradient(#ffffff, #eeeeee)" ></my-card>
-  <my-card lowerCornerImage="https://i.pinimg.com/originals/b1/58/f4/b158f4cc0584572b4cdab742ef9bf7c0.gif"upperCornerImage="https://img.itch.zone/aW1hZ2UvMTE4OTE5My82OTM2MTMzLmdpZg==/original/yE2vk1.gif" image="https://cdn2.steamgriddb.com/icon_thumb/de594ef5c314372edec29b93cab9d72e.png" description="Icon from Bayonetta 1." backgroundColor="linear-gradient(#c0434a, 80%, #a63f4e, 95%, 	#803654)" frontgroundColor="#803654" fontColor="000000" title="Bayonetta"></my-card>
-  <!-- this is what is bringing in the definition for this tag -->
+    <my-card title="title_change"></my-card>
+    <my-card description="para_change"></my-card>
+    <my-card backgroundColor="linear-gradient(#ffffff, #eeeeee)"></my-card>
+    <my-card
+      lowerCornerImage="https://i.pinimg.com/originals/b1/58/f4/b158f4cc0584572b4cdab742ef9bf7c0.gif"
+      upperCornerImage="https://img.itch.zone/aW1hZ2UvMTE4OTE5My82OTM2MTMzLmdpZg==/original/yE2vk1.gif"
+      image="https://cdn2.steamgriddb.com/icon_thumb/de594ef5c314372edec29b93cab9d72e.png"
+      description="Icon from Bayonetta 1."
+      backgroundColor="linear-gradient(#c0434a, 80%, #a63f4e, 95%, 	#803654)"
+      frontgroundColor="#803654"
+      fontColor="000000"
+      title="Bayonetta"
+    ></my-card>
+    <!-- this is what is bringing in the definition for this tag -->
 
-  <script type="module" src="./src/polaris-chip.js"></script>
-  <script type="module" src="./src/my-card.js"></script>
-</body>
-
+    <script type="module" src="./src/polaris-chip.js"></script>
+    <script type="module" src="./src/my-card.js"></script>
+  </body>
 </html>

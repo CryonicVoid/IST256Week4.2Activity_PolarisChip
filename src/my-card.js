@@ -1,5 +1,5 @@
 import { LitElement, html, css } from "lit";
-
+import "@haxtheweb/meme-maker/meme-maker.js";
 /**
  * Now it's your turn. Here's what we need to try and do:
  * 1. Get you HTML from your card working in here
@@ -7,6 +7,8 @@ import { LitElement, html, css } from "lit";
  */
 
 export class MyCard extends LitElement {
+
+  
   static get tag() {
     return "my-card";
   }
@@ -204,7 +206,7 @@ export class MyCard extends LitElement {
 }
    
 
-      .imag {
+      .imag  {
         pointer-events: none;
         position: relative;
         background-image: url("https://cdn2.steamgriddb.com/icon/403ea2e851b9ab04a996beab4a480a30.png");
@@ -276,8 +278,14 @@ background-position: center;
 
             <div
               class="imag"
-              style="background-image: url(${this.image})"
-            ></div>
+            >
+            <meme-maker
+            image-url="${this.image}"
+            top-text="${this.title}"
+            >
+
+            </meme-maker>
+          </div>
 
             <div
               class="title textbox2"
